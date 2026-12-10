@@ -1,0 +1,98 @@
+title{
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: x-large;
+}
+
+#Introduction{
+    text-align: center;
+    margin-top:50px;
+    background:linear-gradient(left,white smoke,right,skyblue);
+}
+
+#P1{
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    background-color:linear-gradient(yellow,green,purple,red,blue);
+    font-size: 100px;
+    margin-top:50;
+}
+
+#div2{
+    background: #8594c2;
+    height: 420px;
+    border-radius: 20px;;
+}
+
+#div3{
+    text-align: left;
+    background-color:rgb(209, 226, 227);
+    padding:30px;
+    margin-right:800px;
+    border-radius:20px;
+    width: 300px; 
+    height: 360px; 
+}
+
+#p3{
+    font-size: 30px;
+    margin-left:35px;
+}
+
+#p4{
+    font-size:larger;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    color:rgb(84, 123, 214);
+    
+}
+
+#Explore1{
+    color:rgb(0, 128, 255);
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    width:180px;
+    height:30px;
+    margin-top: 20px;
+    background-color:rgb(36, 88, 178);
+    border-radius:20px;
+    border:none;
+
+
+}
+
+#span2{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color:#070568;
+}
+
+nav{
+    color:rgba(245, 245, 245, 0.737);
+    font-size: medium;
+    font-weight: 500;
+    gap:20px;
+
+}
+ #span1{
+    margin-top: -140px;
+    font-size:x-large;
+    color:#8594c2;
+ }
+
+ #section0{
+    text-align: center;
+    color: rgb(122, 21, 135);
+    margin-top:200px;
+    margin-bottom: 200px;
+    background: linear-gradient(left,whitesmoke,right,rgb(184, 150, 184));
+    background-repeat: no-repeat;
+    background-position: fixed;
+    scroll-padding-bottom: unset;
+}
+
+#div4{
+    text-align: center;
+    margin-left:40px;
+    margin-top: -350px;
+    background-color: rgb(209, 226, 227);
+    scroll-margin-left: unset;
+
+
+}
+
