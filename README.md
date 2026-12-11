@@ -215,23 +215,24 @@ Standard business terminology:
 
 ## Deployment
 
-### Build for Production
-```bash
-npm run build
-```
+Full step-by-step guide: **[DEPLOY.md](./DEPLOY.md)** (Supabase setup, Vercel
+deploy, environment variables, `.rw` domain DNS, and the post-deploy checklist).
 
-### Deploy to Vercel/Netlify
-1. Connect repository
-2. Set environment variables
-3. Build command: `npm run build`
-4. Output directory: `dist`
+### Quick version
+```bash
+npm run build      # tsc -b && vite build  →  dist/
+```
+1. Connect the GitHub repository to **Vercel** (framework: Vite — `vercel.json` already sets the build command, output directory and the SPA rewrite).
+2. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in Vercel's Environment Variables.
+3. Supabase: run `supabase-schema.sql`, set Site URL + Redirect URLs, enable email confirmation.
+4. Add your `.rw` domain in Vercel and copy the DNS records it shows into your registrar.
 
 ### Supabase Setup
 1. Create a new project
 2. Open the SQL Editor and run the full `supabase-schema.sql` once
 3. Configure Auth: set the Site URL and redirect URLs, then decide whether email confirmation is required
 4. Confirm the `business-logos` storage bucket and its policies were created by the SQL
-5. Add the Supabase URL and publishable key to `.env`
+5. Add the Supabase URL and publishable key to `.env` (locally) or to your host's environment variables (production)
 
 ## Scripts
 

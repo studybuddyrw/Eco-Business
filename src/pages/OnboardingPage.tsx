@@ -86,6 +86,9 @@ export const OnboardingPage = () => {
       case 2: return !!formData.businessName && !!formData.businessType && !!formData.location && !!formData.phone;
       case 3: return !!formData.businessModel;
       case 4: return true;
+      // Final "Complete Setup" step: everything was already validated on the
+      // earlier steps — without this case the button stayed disabled forever.
+      case 5: return true;
       default: return false;
     }
   };
