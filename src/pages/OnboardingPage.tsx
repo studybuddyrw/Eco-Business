@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
@@ -19,6 +19,17 @@ const steps = [
   { id: 'workspace', label: 'Workspace', icon: '5' },
   { id: 'complete', label: 'Complete', icon: '6' },
 ];
+
+/**
+ * Turns technical auth failures into something a person can act on.
+ * ("Expected 3 parts in JWT; got 1" means the session expired.)
+ */
+const friendlyError = (message: string): string => {
+  if (/JWT|401|not authenticated|invalid token|expired/i.test(message)) {
+    return 'Your session has expired — your answers are still here.';
+  }
+  return message;
+};
 
 const languages = [
   { code: 'en', name: 'English', native: 'English', flag: '🇺🇸' },
@@ -161,7 +172,7 @@ export const OnboardingPage = () => {
           setCanEnterWorkspace(true);
           return;
         }
-        throw new Error(error.message);
+        throw new Error(friendlyError(error.message));
       }
 
       if (business?.id) {
@@ -187,7 +198,11 @@ export const OnboardingPage = () => {
 
       enterWorkspace();
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : 'We could not create your business. Please try again.');
+      setSubmitError(
+        friendlyError(
+          err instanceof Error ? err.message : 'We could not create your business. Please try again.'
+        )
+      );
     } finally {
       setSubmitting(false);
     }
@@ -510,7 +525,17 @@ export const OnboardingPage = () => {
           {submitError && (
             <div className="mb-3 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-700 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300" role="alert">
               <AlertCircle className="mt-0.5 h-4 w-4 flex-none" />
-              <span>{submitError}</span>
+              <span>
+                {submitError}
+                {submitError.includes('session has expired') && (
+                  <>
+                    {' '}
+                    <Link to="/login" className="font-semibold underline underline-offset-2">
+                      Sign in again
+                    </Link>
+                  </>
+                )}
+              </span>
             </div>
           )}
           {canEnterWorkspace && (
